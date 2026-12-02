@@ -179,7 +179,7 @@ const hasDetails = Boolean(panel && id && Astro.slots.has("details"));
   }
 
   /* of-type, not nth-child: Astro drops this component's script tag into the container as a sibling, which would otherwise flip the parity. */
-  .projects-container article:last-of-type:nth-of-type(even) {
+  .projects > .projects-container article:last-of-type:nth-of-type(even) {
     grid-column: 1;
   }
 
@@ -196,7 +196,7 @@ const hasDetails = Boolean(panel && id && Astro.slots.has("details"));
     display: inline-block;
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
     margin-bottom: var(--space-3);
   }
 
@@ -415,10 +415,10 @@ const hasDetails = Boolean(panel && id && Astro.slots.has("details"));
 
   /* Outscores `article p` so the in-card and shared-panel pipelines match. */
   .projects-container .pipeline-stage-desc {
-    font-size: var(--text-sm);
+    font-size: var(--text-base);
     color: var(--text-secondary);
-    line-height: 1.5;
-    font-family: var(--font-mono);
+    line-height: 1.6;
+    font-family: var(--font-body);
   }
 
   .pipeline-connector {

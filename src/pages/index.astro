@@ -15,29 +15,30 @@ import ForkDemo from "../components/ForkDemo.astro";
     <main>
       <header>
         <div class="header-content">
-          <p class="eyebrow">Open to work · UBC CS · US citizen</p>
+          <p class="eyebrow">Open to work · UBC CS ’26 · US citizen</p>
           <h1>Spencer Fletcher</h1>
+          <p class="role">Software Engineer</p>
           <p class="subtitle">
-            I’m a UBC CS grad who builds high-quality tools for problems I care
-            about, from an <a href="#poly">automated market-making engine</a>,
-            to a<a href="#mem"> Clang/LLVM memory-analysis tool</a>, to
-            <a href="#fork"> Fork</a>, a recipe workspace I built for developing
-            my own recipes. I like taking software from an idea through testing,
-            deployment, and real use.
+            I build backend systems, developer tools, and full-stack
+            applications—from a live <a href="#poly">market-making engine</a>{" "}
+            and a <a href="#mem">Clang/LLVM memory-analysis tool</a> to{" "}
+            <a href="#fork">Fork</a>, a recipe workspace I built to help me and
+            others iterate on and improve recipes. I like taking software from
+            an idea through testing, deployment, and real use.
           </p>
         </div>
 
         <div class="header-cta">
-          <a href="mailto:spencer@spencerfletcher.com" class="cta-button">
-            Email Me
-          </a>
           <a
             target="_blank"
             rel="noopener noreferrer"
             href="/Spencer_Fletcher.pdf"
-            class="cta-button cta-button-secondary"
+            class="cta-button"
           >
             Resume →
+          </a>
+          <a href="mailto:spencer@spencerfletcher.com" class="cta-button cta-button-secondary">
+            Email Me
           </a>
           <a
             target="_blank"
@@ -58,7 +59,7 @@ import ForkDemo from "../components/ForkDemo.astro";
             featured
             title="Automated Market-Making Engine"
             year="2026 - Ongoing"
-            description="A Python market-making engine deployed on Polymarket US, with <strong>157k+ contracts and $79k+ in gross notional</strong> filled over seven weeks. Built with concurrent WebSocket market data, exact-decimal accounting, crash recovery and exchange reconciliation, backed by <strong>14k+ automated tests</strong>. The system has since been extended with a common exchange adapter interface for Polymarket US and Kalshi."
+            description="A Python market-making engine deployed on Polymarket US, with <strong>157k+ contracts and $79k+ in gross notional</strong> filled over seven weeks. Built with concurrent WebSocket market data, exact-decimal accounting, crash recovery and exchange reconciliation, backed by <strong>14k+ automated tests in the private suite</strong>. The system has since been extended with a common exchange adapter interface for Polymarket US and Kalshi."
             tags={["Python", "WebSockets", "asyncio", "AWS"]}
             links={[
               {
@@ -71,7 +72,7 @@ import ForkDemo from "../components/ForkDemo.astro";
               },
             ]}
             href="https://github.com/spencerfletcher/market-maker"
-            note="Market selection and tuned parameters are withheld."
+            note="The public repository is a smaller engineering snapshot and trails the private system. Trading strategy, production settings, and some operational tooling and tests remain private."
             id="poly"
             panel
             detailLayout="stack"
@@ -244,6 +245,13 @@ import ForkDemo from "../components/ForkDemo.astro";
             </Fragment>
           </ProjectCard>
 
+        </div>
+        <ProjectDetailPanel />
+      </section>
+
+      <section class="professional-work">
+        <h2>Professional Work</h2>
+        <div class="projects-container">
           <ProjectCard
             title="UBC Medicine — Website Redesign"
             year="2022 - 2023"
@@ -272,7 +280,6 @@ import ForkDemo from "../components/ForkDemo.astro";
             id="tips"
           />
         </div>
-        <ProjectDetailPanel />
       </section>
 
       <section class="tools">
@@ -377,6 +384,12 @@ import ForkDemo from "../components/ForkDemo.astro";
     font-weight: 400;
   }
 
+  .role {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    margin-bottom: var(--space-4);
+  }
+
   .header-cta {
     display: flex;
     gap: var(--space-3);
@@ -457,11 +470,6 @@ import ForkDemo from "../components/ForkDemo.astro";
   }
 
   .social-links a {
-    opacity: var(--opacity-faint);
-    transition: opacity 0.2s ease;
-  }
-
-  .social-links a:hover {
     opacity: 1;
   }
 
@@ -474,7 +482,7 @@ import ForkDemo from "../components/ForkDemo.astro";
   .footer-email {
     font-family: var(--font-mono);
     font-size: var(--text-sm);
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
   }
 
   /* Responsive */
@@ -601,7 +609,11 @@ import ForkDemo from "../components/ForkDemo.astro";
       const card = document.getElementById(href.slice(1));
       if (!card) return;
       e.preventDefault(); // take over so we can smooth-scroll + glow
-      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      card.scrollIntoView({
+        behavior: reduced ? "auto" : "smooth",
+        block: "center",
+      });
       card.classList.remove("glow");
       void (card as HTMLElement).offsetWidth;
       card.classList.add("glow");

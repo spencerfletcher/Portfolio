@@ -16,6 +16,11 @@ and low-level software.
 
 ## Projects
 
+The portfolio separates selected projects from professional work at UBC Medicine
+and Hollywood Theatre. Resume is the primary contact action. The trading-engine
+test count refers to the private suite; the linked public repository is a smaller,
+older engineering snapshot with sensitive trading details withheld.
+
 | Project                        | Technologies                                | Highlights                                                                                           |
 | ------------------------------ | ------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | Automated Market-Making Engine | Python, asyncio, AWS                        | Exchange integration, market-data pipelines, crash recovery and reconciliation                       |
