@@ -1,24 +1,26 @@
 ---
 /* Fork's panel block: one framed product shot linking to a live diff. */
 const diffUrl =
-  "https://recipes.spencerfletcher.com/recipes/classic-chocolate-chip-cookies-0bNW21/diff?from=2&to=3";
+  "https://recipes.spencerfletcher.com/recipes/brown-butter-chocolate-chip-cookies-2d971fda/diff?from=1&to=2";
 ---
 
 <div class="fork-demo">
   <a class="fork-shot" href={diffUrl} target="_blank" rel="noopener noreferrer">
-    <span class="fork-chrome" aria-hidden="true">recipes.spencerfletcher.com</span>
+    <span class="fork-chrome" aria-hidden="true">
+      recipes.spencerfletcher.com
+    </span>
     <img
       src="/fork.png"
       width="2048"
       height="1232"
-      alt="Fork diff view: v2 to v3 of a cookie recipe showing ingredient and step changes"
+      alt="Fork diff view: v1 to v2 of a cookie recipe showing ingredient and step changes"
       loading="lazy"
     />
   </a>
   <p class="fork-caption">
-    <a href={diffUrl} target="_blank" rel="noopener noreferrer"
-      >Open the live diff →</a
-    >
+    <a href={diffUrl} target="_blank" rel="noopener noreferrer">
+      Open the live diff →
+    </a>
   </p>
 </div>
 
